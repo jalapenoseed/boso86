@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#0c0a1e">
+<title>BŌSŌ '86: Kamikaze Run</title>
+<style>
+html,body{margin:0;height:100%;background:#0c0a1e;overflow:hidden;overscroll-behavior:none;touch-action:none;user-select:none;-webkit-user-select:none}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+canvas{image-rendering:pixelated;image-rendering:crisp-edges;display:block;background:#000;box-shadow:0 0 60px #e4005833;touch-action:none}
+#crt{pointer-events:none;position:fixed;inset:0;background:repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0,rgba(0,0,0,0) 2px,rgba(0,0,0,.22) 3px);mix-blend-mode:multiply}
+#crt::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 60%,rgba(0,0,0,.55) 100%)}
+#touch{display:none;position:fixed;inset:0;pointer-events:none;font:700 10px system-ui,sans-serif;color:#fff;z-index:5}
+.pad{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));display:flex;gap:6px;align-items:end;pointer-events:auto}
+#steer{left:max(10px,env(safe-area-inset-left))}
+#actions{right:max(10px,env(safe-area-inset-right));flex-wrap:wrap;justify-content:flex-end;width:min(46vw,230px)}
+.touchbtn{min-width:42px;height:40px;padding:0 9px;border:1px solid #91d6ff99;border-radius:8px;color:#fff;background:#07102bd9;box-shadow:0 2px 0 #e40058aa;touch-action:none;display:grid;place-items:center;opacity:.83}
+.touchbtn:active,.touchbtn.down{background:#df155bcc;transform:translateY(1px)}
+.wide{min-width:58px}.menu-only,.race-only{display:none}
+@media (hover:none) and (pointer:coarse){#touch{display:block}.touchbtn{font-size:10px}}
+@media (max-height:420px){.touchbtn{height:34px;min-width:36px}.pad{bottom:5px}}
+</style></head>
+<body><div id="wrap"><canvas id="c" width="384" height="216"></canvas></div><div id="crt"></div>
+<div id="touch" aria-label="Touch controls">
+  <div id="steer" class="pad race-only"><button class="touchbtn" data-key="ArrowLeft" aria-label="Steer left">◀</button><button class="touchbtn" data-key="ArrowRight" aria-label="Steer right">▶</button></div>
+  <div id="actions" class="pad race-only"><button class="touchbtn" data-key="ArrowDown">BRAKE</button><button class="touchbtn" data-key="KeyI">WHEELIE</button><button class="touchbtn" data-key="KeyJ">PUNCH</button><button class="touchbtn" data-key="KeyK">KICK</button><button class="touchbtn" data-key="ShiftLeft">DRIFT</button><button class="touchbtn" data-key="Space">NITRO</button><button class="touchbtn" data-key="ArrowUp">GAS</button></div>
+  <div id="steer-menu" class="pad menu-only"><button class="touchbtn" data-key="ArrowUp">▲</button><button class="touchbtn" data-key="ArrowDown">▼</button><button class="touchbtn" data-key="ArrowLeft">◀</button><button class="touchbtn" data-key="ArrowRight">▶</button></div>
+  <div id="actions-menu" class="pad menu-only" style="right:max(10px,env(safe-area-inset-right))"><button class="touchbtn wide" data-key="Escape">BACK</button><button class="touchbtn wide" data-key="Enter">OK</button></div>
+</div>
+<script>
+(()=>{const ui=document.getElementById('touch');if(!ui)return;const held=new Map();
+const release=(b)=>{const c=held.get(b);if(!c)return;held.delete(b);b.classList.remove('down');window.dispatchEvent(new KeyboardEvent('keyup',{key:c.key,code:c.key,bubbles:true}));};
+ui.querySelectorAll('[data-key]').forEach(b=>{b.addEventListener('pointerdown',e=>{e.preventDefault();if(held.has(b))return;const key=b.dataset.key;held.set(b,{key});b.classList.add('down');b.setPointerCapture(e.pointerId);window.dispatchEvent(new KeyboardEvent('keydown',{key,code:key,bubbles:true}));});b.addEventListener('pointerup',e=>{e.preventDefault();release(b)});b.addEventListener('pointercancel',()=>release(b));b.addEventListener('lostpointercapture',()=>release(b));});
+window.addEventListener('blur',()=>[...held.keys()].forEach(release));
+const sync=()=>{const scene=window.BOSO?.scene;const race=scene==='race';ui.querySelectorAll('.race-only').forEach(x=>x.style.display=race?'flex':'none');ui.querySelectorAll('.menu-only').forEach(x=>x.style.display=(!race&&scene!=='gate'&&scene!=='ident')?'flex':'none');};setInterval(sync,150);
+})();
+</script>
+<script>/*GAME*/</script>
+</body></html>
