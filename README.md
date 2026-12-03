@@ -1,5 +1,10 @@
-# BOSO '86: KAMIKAZE RUN
-A Jalapeno Seed Productions arcade racer about 1980s Japanese bosozoku crews: 2.5D pixel art, stacked-sprite bikes, highway brawling, tricks, cops, and synthesized chiptune audio. The renderer is custom TypeScript + Canvas 2D; it uses no 3D engine or external game assets.
+# BŌSŌ ’86 · Kamikaze Run
+
+Drift through Neon City, balance a wheelie in traffic, and fight rival riders on a looping Japanese highway. The bikes, riders, and roadside buildings are built in code and drawn into a 384 × 216 framebuffer. Switch between chase, overhead, and isometric cameras to see the same stack of pixels from three angles.
+
+**[Play on itch.io](https://jalapenoseed.itch.io/boso86) · [Share an arcade cabinet](https://jalapenoseed.github.io/jalapeno-arcade/#boso86) · [Inside the renderer](#engine-map)**
+
+![BŌSŌ ’86 arcade gameplay](https://raw.githubusercontent.com/jalapenoseed/jalapeno-arcade/main/covers/boso86.jpg)
 
 ## Play
 Open [`dist/index.html`](dist/index.html) in a modern desktop or mobile browser. Audio begins after the first click or key press. On phones and tablets, touch buttons appear in races and menus. A physical keyboard and gamepad remain supported.
